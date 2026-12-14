@@ -35,6 +35,11 @@
   .state .ic{font-size:46px;margin-bottom:12px}
   .badge-ok{display:inline-block;background:#dcfce7;color:#166534;font-weight:700;font-size:12px;padding:4px 10px;border-radius:8px}
   .hint{font-size:11px;color:#9ca3af;margin-top:6px}
+  .rate-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .rate-opt{position:relative;display:flex;align-items:center;justify-content:center;padding:11px 8px;border:1.5px solid #d1d5db;border-radius:10px;font-size:14px;font-weight:700;color:#374151;background:#fff;cursor:pointer}
+  .rate-opt input{position:absolute;opacity:0;pointer-events:none}
+  .rate-opt:has(input:checked){border-color:#16a34a;background:#dcfce7;color:#166534}
+  .rate-opt.on{border-color:#16a34a;background:#dcfce7;color:#166534}
 </style>
 </head>
 <body>
@@ -77,6 +82,13 @@ function render(j){
   }
   const total=Number(j.total||0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
 
+  const ratingMap={excellent:'ดีมาก',good:'ดี',fair:'พอใช้',improve:'ปรับปรุง'};
+  let evalSection='';
+  if(j.signed&&(j.cust_rating||j.cust_comment)){
+    evalSection='<div class="card"><h3>⭐ ประเมินการทำงานของช่าง</h3>'+
+      (j.cust_rating?'<div class="row"><div class="k">ผลประเมิน</div><div class="v">'+esc(ratingMap[j.cust_rating]||j.cust_rating)+'</div></div>':'')+
+      (j.cust_comment?'<div class="row"><div class="k">ข้อเสนอแนะ / ติชม</div><div class="v">'+esc(j.cust_comment)+'</div></div>':'')+'</div>';
+  }
   let signSection;
   if(j.signed){
     signSection='<div class="card"><h3>✍️ ลายเซ็นลูกค้า</h3><div><span class="badge-ok">✓ เซ็นรับงานเรียบร้อยแล้ว</span></div>'+
@@ -84,7 +96,16 @@ function render(j){
       (j.cust_sign_date?'<div class="row"><div class="k">วันที่</div><div class="v">'+esc(j.cust_sign_date)+'</div></div>':'')+
       (j.cust_sig_data?'<img class="sigimg" src="'+esc(j.cust_sig_data)+'">':'')+'</div>';
   }else{
-    signSection='<div class="card"><h3>✍️ เซ็นรับงาน</h3>'+
+    signSection='<div class="card"><h3>⭐ ประเมินการทำงานของช่าง</h3>'+
+      '<div style="font-size:13px;color:#374151">กรุณาเลือกผลการประเมินความพึงพอใจในงานบริการ <span style="color:#dc2626;font-weight:700">* จำเป็นต้องเลือก</span></div>'+
+      '<div class="rate-grid">'+
+        [['excellent','ดีมาก'],['good','ดี'],['fair','พอใช้'],['improve','ปรับปรุง']].map(o=>
+          '<label class="rate-opt"><input type="radio" name="cRating" value="'+o[0]+'" onchange="document.querySelectorAll(\'.rate-opt\').forEach(function(l){l.classList.toggle(\'on\',l.querySelector(\'input\').checked)})">'+o[1]+'</label>').join('')+
+      '</div>'+
+      '<div style="font-size:13px;color:#374151;margin-top:12px">ข้อเสนอแนะ / ติชม (ไม่บังคับ)</div>'+
+      '<input type="text" id="cComment" maxlength="90" placeholder="พิมพ์ข้อเสนอแนะ (ถ้ามี)">'+
+    '</div>'+
+    '<div class="card"><h3>✍️ เซ็นรับงาน</h3>'+
       '<label style="font-size:13px;color:#374151">ชื่อผู้รับงาน</label>'+
       '<input type="text" id="cName" placeholder="ชื่อ-นามสกุล">'+
       '<div style="font-size:13px;color:#374151;margin:12px 0 6px">ลายเซ็น (เซ็นในกรอบด้านล่าง)</div>'+
@@ -112,6 +133,7 @@ function render(j){
       (j.technician_name?'<div class="row"><div class="k">ช่างผู้ให้บริการ</div><div class="v">'+esc(j.technician_name)+'</div></div>':'')+
       (j.tech_sig_data?'<div style="margin-top:6px"><div class="k" style="font-size:12px;color:#6b7280">ลายเซ็นช่าง</div><img class="sigimg" src="'+esc(j.tech_sig_data)+'"></div>':'')+
     '</div>'+
+    evalSection+
     signSection;
 
   if(!j.signed) setupPad();
@@ -143,6 +165,11 @@ function setupPad(){
 function clearPad(){const c=document.getElementById('pad');if(ctx){const ratio=window.devicePixelRatio||1;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,c.width,c.height);ctx.scale(ratio,ratio);}hasInk=false;}
 
 async function submitSign(){
+  if(!document.querySelector('input[name="cRating"]:checked')){
+    alert('กรุณาเลือกผลการประเมินการทำงานของช่าง');
+    const g=document.querySelector('.rate-grid'); if(g&&g.scrollIntoView)g.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
   const name=(document.getElementById('cName').value||'').trim();
   if(!name){ alert('กรุณากรอกชื่อผู้รับงาน'); return; }
   if(!hasInk){ alert('กรุณาเซ็นชื่อในกรอบ'); return; }
@@ -150,7 +177,17 @@ async function submitSign(){
   try{
     const sig=document.getElementById('pad').toDataURL('image/png');
     const today=new Date().toISOString().split('T')[0];
-    const{data,error}=await sb.rpc('sign_job_public',{p_token:token,p_name:name,p_sig:sig,p_date:today});
+    const rEl=document.querySelector('input[name="cRating"]:checked');
+    const rating=rEl?rEl.value:null;
+    const cmEl=document.getElementById('cComment');
+    const comment=cmEl?(cmEl.value||'').trim().slice(0,90):'';
+    const base={p_token:token,p_name:name,p_sig:sig,p_date:today};
+    let res=await sb.rpc('sign_job_public',Object.assign({},base,{p_rating:rating,p_comment:comment}));
+    // ถ้าฐานข้อมูลยังไม่ได้อัปเดตฟังก์ชันให้รับผลประเมิน ให้เซ็นรับงานแบบเดิมได้ตามปกติ
+    if(res.error&&(res.error.code==='PGRST202'||/could not find the function/i.test(res.error.message||''))){
+      res=await sb.rpc('sign_job_public',base);
+    }
+    const{data,error}=res;
     if(error)throw error;
     if(data&&data.ok===false){ alert(data.error||'เซ็นไม่สำเร็จ'); btn.disabled=false; btn.textContent='✓ ยืนยันเซ็นรับงาน'; return; }
     stateMsg('✅','<div style="color:#166534;font-weight:800;font-size:18px">เซ็นรับงานเรียบร้อย</div><div class="hint">ขอบคุณครับ ลายเซ็นถูกบันทึกเข้าระบบแล้ว</div>');

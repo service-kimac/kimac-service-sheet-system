@@ -2234,6 +2234,16 @@ async function _pdfRenderOne(env, job, parts, J){
       +'</div>';
   }
 
+  var _rt=job.cust_rating;
+  function _evOpt(val,label){return '<span style="display:flex;align-items:center;gap:3px;white-space:nowrap;">'+radio(_rt===val)+label+'</span>';}
+  var evalHTML='<div style="border:1.5px solid #427aa1;border-radius:6px;padding:3px 8px 4px;background:#fff;margin-bottom:3px;font-size:11px;line-height:1.4;">'
+    +'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:19px;">'
+    +'<b style="color:#427aa1;font-weight:700;font-size:11px;white-space:nowrap;">ประเมินการทำงานของช่าง :</b>'
+    +_evOpt('excellent','ดีมาก')+_evOpt('good','ดี')+_evOpt('fair','พอใช้')+_evOpt('improve','ปรับปรุง')+'</div>'
+    +'<div style="display:flex;align-items:baseline;gap:6px;min-height:19px;">'
+    +'<b style="color:#427aa1;font-weight:700;font-size:11px;white-space:nowrap;">ข้อเสนอแนะ / ติชม :</b>'
+    +'<span style="flex:1;min-width:0;border-bottom:1px dotted #888;font-size:11px;color:#000;padding:0 3px;min-height:16px;display:block;line-height:1.4;">'+escH(job.cust_comment||'')+'</span></div></div>';
+
   function field(label,value){
     return '<div style="display:flex;align-items:baseline;gap:4px;flex:1;min-width:0;">'
       +'<span style="white-space:nowrap;color:#427aa1;font-weight:600;font-size:11px;flex-shrink:0;line-height:1.35;">'+label+'</span>'
@@ -2305,6 +2315,7 @@ async function _pdfRenderOne(env, job, parts, J){
     +'<div style="background:#fff;border:1px solid #ffd151;border-radius:4px;padding:3px 8px;margin-bottom:3px;font-size:11px;display:flex;align-items:center;gap:12px;flex-wrap:nowrap;line-height:1.35;">'+feeHTML+'</div>'
     // s5
     +'<div style="background:#427aa1;color:#fff;padding:2px 6px;font-weight:700;font-size:12px;border-radius:3px;margin-bottom:3px;margin-top:2px;line-height:1.35;">ส่วนที่ 5 ลูกค้า / ผู้ให้บริการ</div>'
+    +evalHTML
     +'<div id="pdfSigSection" style="display:flex;gap:8px;flex:1;min-height:110px;align-items:stretch;">'
     +sigBox('ลายเซ็นช่างผู้ให้บริการ',job.tech_sig_data,job.tech_name_sign||job.technician_name,job.tech_sign_date,'')
     +sigBox('ลายเซ็นลูกค้า / ผู้ตรวจรับงาน',job.cust_sig_data,job.cust_name_sign,job.cust_sign_date,job.cust_dept)
@@ -2352,6 +2363,8 @@ async function _pdfRenderOne(env, job, parts, J){
     if(sigSection&&overflowPx>0){
       var newSigMin=Math.max(64,110-overflowPx);
       sigSection.style.minHeight=newSigMin+'px';
+      var _pvMinH=Math.max(24,70-overflowPx);
+      sigSection.querySelectorAll('div[style*="dashed"]').forEach(function(w){w.style.minHeight=_pvMinH+'px';});
       void pageEl.offsetHeight;
       naturalH=pageEl.scrollHeight;
       overflowPx=naturalH-SAFE_LIMIT;

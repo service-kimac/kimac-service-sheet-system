@@ -59,7 +59,7 @@
     margin: 10mm 12mm;
   }
   @media print {
-  .topbar-c, .actbar, .status-bar,
+  .topbar-c, .actbar, .status-bar, .zoom-ctl,
   .btn-add-row, .btn-export,
   .sig-trigger-btn, .sig-clear-wrap,
   .toast-f { display: none !important; }
@@ -217,10 +217,10 @@
   .parts-table td input { font-size: 11px !important; line-height: 1.6 !important; }
   .parts-table, .parts-table th, .parts-table td { border-color: #c4960a !important; }
 
-  .sig-section { margin-top: 6px !important; margin-bottom: 6px !important; gap: 8px !important; flex: 1 !important; min-height: 190px !important; }
+  .sig-section { margin-top: 6px !important; margin-bottom: 6px !important; gap: 8px !important; flex: 1 !important; min-height: 120px !important; }
   .sig-box { padding: 5px 8px 8px !important; }
   .sig-box .sig-title { font-size: 13px !important; margin-bottom: 4px !important; line-height: 1.3 !important; }
-  .sig-preview-wrap { min-height: 150px !important; height: auto !important; }
+  .sig-preview-wrap { min-height: 50px !important; height: auto !important; }
   .sig-preview-img { display: block !important; }
   .sig-meta { font-size: 11px !important; margin-top: 3px !important; }
   .sig-meta label { font-size: 11px !important; line-height: 1.3 !important; }
@@ -424,11 +424,25 @@ body.mobile-a4 .footer { margin-top: auto; }
 .parts-table .total-label { text-align: right; font-weight: 700; background: #fff7d6; color: #427aa1; padding-right: 8px; border: 1px solid #c4960a; }
 .parts-table .total-val { text-align: right; background: #fffbf0; font-weight: 700; color: #c00; border: 1px solid #c4960a; padding-right: 6px; min-width: 80px; }
 
+/* zoom controls */
+.zoom-ctl { position: fixed; right: 8px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 250; display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.zoom-ctl button { min-width: 44px; height: 40px; padding: 0 6px; border: 1px solid rgba(255,255,255,.35); border-radius: 10px; background: rgba(3,32,51,.82); color: #fff; font-family: 'Sarabun', sans-serif; font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.zoom-ctl button#zoomLbl { font-size: 12px; }
+.zoom-ctl button:active { opacity: .8; }
+
+/* customer evaluation */
+.eval-box { border: 1.5px solid #427aa1; border-radius: 6px; padding: 3px 8px 4px; background: #fff; }
+.eval-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 20px; line-height: 1.4; }
+.eval-title { font-size: 12px; font-weight: 700; color: #427aa1; white-space: nowrap; }
+.eval-row label { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #222; white-space: nowrap; cursor: pointer; }
+.eval-row input[type=radio] { width: 14px; height: 14px; accent-color: #427aa1; cursor: pointer; }
+.eval-comment { flex: 1; min-width: 0; border: none; border-bottom: 1px dotted #888; background: transparent; font-family: 'Sarabun', sans-serif; font-size: 12px; padding: 1px 4px; outline: none; color: #222; }
+
 /* signature section */
-.sig-section { clear: both; display: flex; gap: 8px; margin-top: 6px; margin-bottom: 4px; align-items: stretch; flex: 1; min-height: 190px; }
+.sig-section { clear: both; display: flex; gap: 8px; margin-top: 6px; margin-bottom: 4px; align-items: stretch; flex: 1; min-height: 120px; }
 .sig-box { flex: 1 1 0; border: 1.5px solid #427aa1; border-radius: 6px; padding: 6px 8px 6px; background: white; text-align: center; display:flex; flex-direction:column; }
 .sig-box .sig-title { font-size: 13px; font-weight: 700; color: #427aa1; margin-bottom: 6px; line-height: 1.3; }
-.sig-preview-wrap { position: relative; width: 100%; height: auto; min-height: 150px; border: 1px dashed #bfa000; border-radius: 4px; background: #f8f8f8; overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; flex:1; }
+.sig-preview-wrap { position: relative; width: 100%; height: auto; min-height: 50px; border: 1px dashed #bfa000; border-radius: 4px; background: #f8f8f8; overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; flex:1; }
 .sig-preview-img { width: 100%; height: 100%; object-fit: contain; display: none; position: absolute; top: 0; left: 0; }
 .sig-trigger-btn { font-size: 12px; color: #555; background: none; border: none; cursor: pointer; font-family: 'Sarabun', sans-serif; padding: 4px 8px; display: flex; align-items: center; gap: 4px; z-index: 1; }
 .btn-clear-sig { font-size: 11px; padding: 3px 10px; border: 1px solid #c00; border-radius: 3px; background: #fff; color: #c00; cursor: pointer; font-family: 'Sarabun', sans-serif; margin-top: 4px; font-weight: 600; display: none; }
@@ -582,6 +596,19 @@ body {
     </div>
   </div>
   <div class="section-title" style="clear:both;">ส่วนที่ 5 ลูกค้า / ผู้ให้บริการ</div>
+  <div class="eval-box">
+    <div class="eval-row">
+      <span class="eval-title">ประเมินการทำงานของช่าง :</span>
+      <label><input type="radio" name="custRating" value="excellent"> ดีมาก</label>
+      <label><input type="radio" name="custRating" value="good"> ดี</label>
+      <label><input type="radio" name="custRating" value="fair"> พอใช้</label>
+      <label><input type="radio" name="custRating" value="improve"> ปรับปรุง</label>
+    </div>
+    <div class="eval-row">
+      <span class="eval-title">ข้อเสนอแนะ / ติชม :</span>
+      <input type="text" id="custComment" class="eval-comment" maxlength="90">
+    </div>
+  </div>
   <div class="sig-section">
     <div class="sig-box">
       <div class="sig-title">ลายเซ็นช่างผู้ให้บริการ</div>
@@ -616,6 +643,13 @@ body {
     <div class="contact">โทร.02-956-8291-2 &nbsp; Line : @kimac &nbsp; www.kimacthailand.com</div>
   </div>
 </div>
+</div>
+
+<!-- ZOOM CONTROLS -->
+<div class="zoom-ctl" id="zoomCtl">
+  <button type="button" onclick="zoomStep(1)" aria-label="ซูมเข้า">+</button>
+  <button type="button" id="zoomLbl" onclick="zoomReset()" aria-label="ขนาดพอดีจอ">100%</button>
+  <button type="button" onclick="zoomStep(-1)" aria-label="ซูมออก">&minus;</button>
 </div>
 
 <!-- ACTION BAR -->
@@ -746,6 +780,8 @@ function scalePage() {
   var wrapper = document.getElementById('pageWrapper');
   var page = document.getElementById('page');
   if (!wrapper || !page) return;
+  var _zf = window.__zoomF || 1;
+  var _sx = wrapper.scrollLeft, _sy = wrapper.scrollTop, _wx = window.scrollX || 0, _wy = window.scrollY || 0;
   page.style.transform = 'none';
   wrapper.style.transform = 'none';
   page.style.marginLeft = ''; page.style.marginRight = ''; page.style.marginTop = ''; page.style.marginBottom = '';
@@ -765,12 +801,14 @@ function scalePage() {
     var availH = availableHeight;
     scale = Math.min(1, availW / pageNaturalW, availH / pageNaturalH);
     if (scale < 0.4) scale = 0.4;
+    scale = scale * _zf;
     document.body.classList.add('mobile-a4');
     // Mobile: lock wrapper to viewport; allow vertical scroll as a safety net so long content never gets clipped/overlapped
     wrapper.style.width = '100%';
     wrapper.style.maxWidth = '100%';
-    wrapper.style.overflowX = 'hidden';
-    wrapper.style.overflowY = 'hidden';
+    wrapper.style.overflowX = _zf > 1 ? 'auto' : 'hidden';
+    wrapper.style.overflowY = _zf > 1 ? 'auto' : 'hidden';
+    document.documentElement.style.overflowX = '';
     wrapper.style.position = 'fixed';
     wrapper.style.top = topH + 'px';
     wrapper.style.left = '0';
@@ -795,10 +833,12 @@ function scalePage() {
     page.style.marginRight = '0';
     page.style.marginTop = offsetY + 'px';
     page.style.marginBottom = offsetY + 'px';
+    if (_zf > 1) { wrapper.scrollLeft = _sx; wrapper.scrollTop = _sy; }
     wrapper.style.transform = '';
   } else {
     scale = Math.min(1, availableWidth / pageWidth);
     if (scale < 0.55) scale = 0.55;
+    scale = scale * _zf;
     document.body.classList.remove('mobile-a4');
     // PC: allow scroll
     wrapper.style.width = '';
@@ -819,14 +859,69 @@ function scalePage() {
     page.style.transformOrigin = 'top center';
     page.style.transform = 'scale(' + scale + ')';
     page.style.margin = '0 auto';
+    document.documentElement.style.overflowX = '';
+    if (_zf > 1) {
+      var _sw = pageNaturalW * scale, _W = wrapper.clientWidth || window.innerWidth;
+      page.style.transformOrigin = 'top left';
+      wrapper.style.justifyContent = 'flex-start';
+      page.style.margin = '0';
+      page.style.marginLeft = Math.max(0, (_W - _sw) / 2) + 'px';
+      document.body.style.overflow = 'visible';
+      if (_sw > _W) document.documentElement.style.overflowX = 'auto';
+    }
     wrapper.style.transform = '';
     wrapper.style.overflow = '';
     wrapper.style.maxWidth = '';
   }
   if (typeof adjustLayoutForSpace === 'function') adjustLayoutForSpace();
+  if (window.innerWidth > 820 && _zf > 1) window.scrollTo(_wx, _wy);
 }
 function _doScale() { scalePage(); }
+
+// --- Zoom (ซูมเข้า/ออกเพื่อดูตัวหนังสือ) : ขยายทั้งหน้า A4 โดยไม่เปลี่ยนโครงสร้างฟอร์ม ---
+var _ZSTEPS = [1, 1.25, 1.5, 2, 2.5, 3];
+window.__zoomF = 1;
+function _zoomLabel() { var l = document.getElementById('zoomLbl'); if (l) l.textContent = Math.round(window.__zoomF * 100) + '%'; }
+function setZoom(z, cx, cy) {
+  z = Math.max(1, Math.min(3, z));
+  var old = window.__zoomF || 1;
+  if (Math.abs(z - old) < 0.001) return;
+  var wrapper = document.getElementById('pageWrapper');
+  var mobile = window.innerWidth <= 820;
+  var ratio = z / old;
+  if (mobile && wrapper && cx == null) { cx = wrapper.clientWidth / 2; cy = wrapper.clientHeight / 2; }
+  var nx = 0, ny = 0;
+  if (mobile && wrapper) { nx = (wrapper.scrollLeft + cx) * ratio - cx; ny = (wrapper.scrollTop + cy) * ratio - cy; }
+  window.__zoomF = z;
+  scalePage();
+  if (mobile && wrapper && z > 1) { wrapper.scrollLeft = Math.max(0, nx); wrapper.scrollTop = Math.max(0, ny); }
+  _zoomLabel();
+}
+function zoomStep(dir) {
+  var cur = window.__zoomF || 1, i;
+  if (dir > 0) { for (i = 0; i < _ZSTEPS.length; i++) { if (_ZSTEPS[i] > cur + 0.001) { setZoom(_ZSTEPS[i]); return; } } }
+  else { for (i = _ZSTEPS.length - 1; i >= 0; i--) { if (_ZSTEPS[i] < cur - 0.001) { setZoom(_ZSTEPS[i]); return; } } }
+}
+function zoomReset() { setZoom(1); var w = document.getElementById('pageWrapper'); if (w) { w.scrollLeft = 0; w.scrollTop = 0; } }
+// ใช้สองนิ้วถ่าง/หุบบนมือถือ (เฉพาะในพื้นที่หน้า A4)
+(function(){
+  var w = document.getElementById('pageWrapper'); if (!w) return;
+  var d0 = 0, z0 = 1, raf = 0, last = null;
+  function dist(t) { var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; return Math.sqrt(dx*dx + dy*dy); }
+  w.addEventListener('touchstart', function(e){ if (e.touches.length === 2 && window.innerWidth <= 820) { d0 = dist(e.touches); z0 = window.__zoomF || 1; } else { d0 = 0; } }, { passive: true });
+  w.addEventListener('touchmove', function(e){
+    if (d0 && e.touches.length === 2) {
+      e.preventDefault();
+      var r = w.getBoundingClientRect();
+      last = { z: z0 * dist(e.touches) / d0, x: (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left, y: (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top };
+      if (!raf) raf = requestAnimationFrame(function(){ raf = 0; if (last) setZoom(last.z, last.x, last.y); });
+    }
+  }, { passive: false });
+  w.addEventListener('touchend', function(e){ if (e.touches.length < 2) d0 = 0; }, { passive: true });
+})();
+
 function adjustLayoutForSpace(){
+  if (window.__zoomF > 1) return;   // ระหว่างซูมไม่ปรับความสูงกล่องลายเซ็น เพื่อไม่ให้เลย์เอาต์เพี้ยน
   try{
     var page = document.getElementById('page'); if(!page) return;
     var pageH = page.getBoundingClientRect().height || page.clientHeight;
@@ -1188,6 +1283,12 @@ async function exportPDF(){
       #s_total{font-size:13px!important;font-weight:700!important;color:#1a3a6e!important;}
       /* Fee row */
       .fee-row-pdf{background:transparent!important;border:none!important;padding:4px 0!important;margin-bottom:4px!important;display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:wrap!important;font-size:12px!important;line-height:1.35!important;}
+      /* Customer evaluation */
+      .eval-box{border:1.5px solid #427aa1!important;border-radius:6px!important;padding:3px 8px 4px!important;background:#ffffff!important;}
+      .eval-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-height:20px!important;line-height:1.4!important;}
+      .eval-title{font-size:12px!important;font-weight:700!important;color:#427aa1!important;white-space:nowrap!important;}
+      .eval-row label{display:flex!important;align-items:center!important;gap:2px!important;font-size:12px!important;color:#222!important;white-space:nowrap!important;}
+      input.eval-comment{flex:1!important;min-width:0!important;height:20px!important;border:none!important;border-bottom:1px dotted #888!important;font-size:12px!important;line-height:18px!important;padding:0 4px!important;}
       /* Signature */
       .sig-section{display:flex!important;gap:8px!important;margin-top:5px!important;margin-bottom:4px!important;flex:1!important;align-items:stretch!important;min-height:110px!important;}
       .sig-box{flex:1 1 0!important;border:1.5px solid #427aa1!important;border-radius:6px!important;padding:5px 8px 6px!important;background:#ffffff!important;text-align:center!important;display:flex!important;flex-direction:column!important;}
@@ -1404,6 +1505,8 @@ async function exportPDF(){
         }
         if(sigSec&&overflowPx>0){
           sigSec.style.setProperty('min-height',Math.max(64,110-overflowPx)+'px','important');
+          var _pvMin=Math.max(24,80-overflowPx);
+          sigSec.querySelectorAll('.sig-preview-wrap').forEach(function(w){w.style.setProperty('min-height',_pvMin+'px','important');});
           void iframePage.offsetHeight;
           naturalH=iframePage.scrollHeight;
           overflowPx=naturalH-SAFE_LIMIT;
@@ -1599,6 +1702,8 @@ function fillForm(j,pts){
           calcTotal();
         }
     var sl=document.getElementById('serviceLocation');if(sl&&j.service_location)sl.value=j.service_location;
+    if(j.cust_rating){var cr=document.querySelector('input[name="custRating"][value="'+j.cust_rating+'"]');if(cr)cr.checked=true;}
+    var cm=document.getElementById('custComment');if(cm)cm.value=j.cust_comment||'';
   }catch(e){console.error('fillForm:',e);}
 }
 
@@ -1764,6 +1869,8 @@ function getFormData(){
     tech_sign_date:document.getElementById('techDate')&&document.getElementById('techDate').value||null,
     cust_name_sign:document.getElementById('custName')&&document.getElementById('custName').value||'',
     cust_sign_date:document.getElementById('custDate')&&document.getElementById('custDate').value||null,
+    cust_rating:(document.querySelector('input[name="custRating"]:checked')||{}).value||null,
+    cust_comment:document.getElementById('custComment')&&document.getElementById('custComment').value||'',
     status:status,parts:parts
   };
 }
@@ -1790,8 +1897,19 @@ async function saveCloud(){
     }else{
       fd.technician_id=CU.id;fd.technician_name=CP&&CP.full_name||CU.email;
     }
+    // ถ้าฐานข้อมูลยังไม่มีคอลัมน์ผลประเมิน ให้บันทึกข้อมูลส่วนอื่นได้ตามปกติ
+    var evalSkipped=false;
+    async function writeJob(query){
+      var res=await query();
+      if(res.error&&/cust_rating|cust_comment/.test(res.error.message||'')){
+        evalSkipped=!!(fd.cust_rating||fd.cust_comment);
+        delete fd.cust_rating;delete fd.cust_comment;
+        res=await query();
+      }
+      return res;
+    }
     if(jid){
-      var r1=await sb.from('service_jobs').update(fd).eq('id',jid).select();
+      var r1=await writeJob(function(){return sb.from('service_jobs').update(fd).eq('id',jid).select();});
       if(r1.error)throw r1.error;
       if(!r1.data||!r1.data.length)throw new Error('บันทึกไม่สำเร็จ: ไม่มีสิทธิ์แก้ไขใบงานนี้ หรือไม่พบใบงาน');
       var rdel=await sb.from('service_parts').delete().eq('job_id',jid);
@@ -1814,7 +1932,7 @@ async function saveCloud(){
       }
       var sq=String(seqNum).padStart(4,'0');
       fd.job_no=yrPrefix+sq;
-      var ins=await sb.from('service_jobs').insert(fd).select().single();
+      var ins=await writeJob(function(){return sb.from('service_jobs').insert(fd).select().single();});
       if(ins.error)throw ins.error;
       jid=ins.data.id;CJ=jid;localStorage.setItem('kjid',jid);
       document.getElementById('jnoBadge').textContent=fd.job_no;
@@ -1825,8 +1943,12 @@ async function saveCloud(){
       if(rip.error)throw rip.error;
       if(!rip.data||!rip.data.length)throw new Error('บันทึกรายการอะไหล่ไม่สำเร็จ');
     }
-    clearDraft();
-    toastF('✅ บันทึกสำเร็จ!','ok');
+    if(evalSkipped){
+      toastF('⚠️ บันทึกแล้ว แต่ผลประเมินยังไม่ถูกเก็บ','err');
+    }else{
+      clearDraft();
+      toastF('✅ บันทึกสำเร็จ!','ok');
+    }
     var techSigImgEl = document.getElementById('techSigImg');
     var custSigImgEl = document.getElementById('custSigImg');
     var _hasTech = !!(techSigImgEl && techSigImgEl.style.display !== 'none' && techSigImgEl.src && techSigImgEl.src.indexOf('data:image') === 0);
