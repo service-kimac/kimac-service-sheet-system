@@ -638,6 +638,61 @@ button:active {
   background:#427aa1!important;color:#ffd151!important;
 }
 </style>
+<style>
+/* ===== Export แบบเลือกละเอียด (เพิ่มใหม่) ===== */
+.exp-adv-btn{width:100%;margin-top:12px;padding:12px;border-radius:12px;border:2px dashed #427aa1;background:#f3f8ff;color:#1a3a6e;font-family:'Sarabun',sans-serif;font-size:13px;font-weight:800;cursor:pointer;-webkit-appearance:none}
+.exp-adv-btn:active{transform:scale(.98)}
+#exportAdvMo .mb{max-width:520px;max-height:92vh}
+.adv-sec{margin-bottom:14px}
+.adv-sec>.adv-l{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;color:#427aa1;margin-bottom:6px;letter-spacing:.5px}
+.adv-sec>.adv-l a{font-weight:600;color:#64748b;text-decoration:underline;cursor:pointer;font-size:11px;letter-spacing:0}
+.adv-chips{display:flex;flex-wrap:wrap;gap:6px}
+.adv-chip{padding:6px 11px;border-radius:999px;border:1.5px solid #d6def0;background:#f8faff;color:#334155;font-family:'Sarabun',sans-serif;font-size:12px;font-weight:600;cursor:pointer;-webkit-appearance:none}
+.adv-chip.on{background:#1a3a6e;border-color:#1a3a6e;color:#fff}
+.adv-none{font-size:12px;color:#94a3b8;padding:4px 2px}
+.adv-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.adv-in{width:100%;padding:10px 12px;border:2px solid #e2e8f8;border-radius:10px;font-family:'Sarabun',sans-serif;font-size:13px;color:#1a1a2e;background:#f8faff;outline:none;-webkit-appearance:none}
+.adv-in:focus{border-color:#427aa1;background:#fff}
+.adv-cbox{max-height:150px;overflow-y:auto;border:2px solid #e2e8f8;border-radius:10px;background:#f8faff;margin-top:6px;padding:4px 8px}
+.adv-crow{display:flex;align-items:center;gap:8px;padding:6px 2px;font-size:13px;color:#1f2937;border-bottom:1px solid #eef2f9;cursor:pointer}
+.adv-crow:last-child{border-bottom:none}
+.adv-crow input{width:16px;height:16px;flex:0 0 auto;accent-color:#1a3a6e}
+.adv-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.adv-mode{display:flex;align-items:center;gap:8px;padding:10px;border:2px solid #e2e8f8;border-radius:12px;background:#f8faff;font-size:13px;font-weight:700;color:#0e1c36;cursor:pointer}
+.adv-mode input{accent-color:#1a3a6e}
+.adv-mode:has(input:checked){border-color:#1a3a6e;background:#eaf0ff}
+.adv-count{background:#eaf0ff;border-radius:10px;padding:9px 12px;font-size:13px;color:#1a3a6e;text-align:center;margin:10px 0 8px}
+.adv-acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.adv-act{padding:12px 6px;border:none;border-radius:12px;font-family:'Sarabun',sans-serif;font-size:13px;font-weight:800;color:#fff;cursor:pointer;-webkit-appearance:none}
+.adv-act.v{background:#f59e0b}.adv-act.x{background:#16a34a}.adv-act.p{background:#427aa1}
+.adv-act:active{opacity:.85}
+#advStatusTxt{font-size:11px;color:#64748b;text-align:center;margin-top:8px;min-height:14px}
+#advPreview{display:none;margin-top:12px;padding:12px;border-radius:14px;background:#fff;border:1.5px solid #e2e8f8}
+.adv-pv-h{font-size:13px;font-weight:800;color:#0e1c36;margin-bottom:8px}
+.adv-pv-top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.adv-pv-avg{font-size:34px;font-weight:800;color:#0e1c36;line-height:1}
+.adv-pv-avg small{font-size:14px;color:#64748b;font-weight:700}
+.adv-pv-sub{font-size:11px;color:#64748b;margin-top:2px}
+.adv-bar{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0;color:#334155}
+.adv-bar-l{width:92px;flex:0 0 auto;white-space:nowrap}
+.adv-bar-t{flex:1;height:8px;border-radius:6px;background:#eef2f9;overflow:hidden}
+.adv-bar-t i{display:block;height:100%;border-radius:6px}
+.adv-bar-n{width:64px;text-align:right;flex:0 0 auto;font-weight:700}
+.adv-trow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #eef2f9;font-size:13px;color:#0e1c36}
+[data-theme="dark"] .exp-adv-btn{background:#16233d;color:#bfdbfe;border-color:#5a9fd4}
+[data-theme="dark"] .adv-chip{background:#1a2332;border-color:#2a3650;color:#cbd5e1}
+[data-theme="dark"] .adv-chip.on{background:#2a5298;border-color:#2a5298;color:#fff}
+[data-theme="dark"] .adv-in,[data-theme="dark"] .adv-cbox{background:#1a2332;border-color:#2a3650;color:#e2e8f0}
+[data-theme="dark"] .adv-crow{color:#e2e8f0;border-bottom-color:#243049}
+[data-theme="dark"] .adv-mode{background:#1a2332;border-color:#2a3650;color:#e2e8f0}
+[data-theme="dark"] .adv-mode:has(input:checked){background:#16233d;border-color:#5a9fd4}
+[data-theme="dark"] .adv-count{background:#16233d;color:#bfdbfe}
+[data-theme="dark"] #advPreview{background:#172033;border-color:#2a3650}
+[data-theme="dark"] .adv-pv-h,[data-theme="dark"] .adv-pv-avg,[data-theme="dark"] .adv-trow{color:#e2e8f0}
+[data-theme="dark"] .adv-bar{color:#cbd5e1}
+[data-theme="dark"] .adv-bar-t{background:#243049}
+[data-theme="dark"] .adv-trow{border-top-color:#243049}
+</style>
 </head>
 <body>
 <div class="topbar">
@@ -1142,7 +1197,44 @@ document.addEventListener('DOMContentLoaded', function () {
         </button>
       </div>
     </div>
+    <button type="button" class="exp-adv-btn" onclick="openAdvExport()">⚙️ Export แบบเลือกละเอียด + รายงานคะแนนประเมิน</button>
     <div id="exportStatus"></div>
+  </div>
+</div>
+<!-- EXPORT ADVANCED MODAL -->
+<div class="mo" id="exportAdvMo">
+  <div class="mb">
+    <div class="mt">⚙️ Export แบบเลือกละเอียด <button class="mclose" onclick="closeAdvExport()">✕</button></div>
+    <div class="adv-sec"><div class="adv-l">ประเภทรายงาน</div>
+      <div class="adv-modes">
+        <label class="adv-mode"><input type="radio" name="advMode" value="list" checked onchange="advMode()"> 📋 รายการใบงาน</label>
+        <label class="adv-mode"><input type="radio" name="advMode" value="rating" onchange="advMode()"> ⭐ รายงานคะแนนประเมิน</label>
+      </div>
+    </div>
+    <div class="adv-sec"><div class="adv-l">เดือน (เลือกได้หลายเดือน) <a onclick="advChipsClear('advMonths')">ล้าง</a></div><div class="adv-chips" id="advMonths"></div></div>
+    <div class="adv-sec"><div class="adv-l">ช่วงวันที่ (เพิ่มเติม)</div>
+      <div class="adv-grid2"><input type="date" class="adv-in" id="advFrom" onchange="advUpdate()"><input type="date" class="adv-in" id="advTo" onchange="advUpdate()"></div>
+    </div>
+    <div class="adv-sec"><div class="adv-l">ช่างผู้รับผิดชอบ <a onclick="advChipsClear('advTechs')">ล้าง</a></div><div class="adv-chips" id="advTechs"></div></div>
+    <div class="adv-sec"><div class="adv-l">ลูกค้า <span id="advCompCnt" style="font-weight:600;color:#64748b">ทั้งหมด</span> <a onclick="advCompClear()">ล้าง</a></div>
+      <input type="text" class="adv-in" id="advCompQ" placeholder="🔍 ค้นหาชื่อลูกค้า" oninput="advRenderComp()">
+      <div class="adv-cbox" id="advCompBox" onchange="advCompToggle(event)"></div>
+    </div>
+    <div class="adv-sec"><div class="adv-l">สถานะงาน <a onclick="advChipsClear('advStatus')">ล้าง</a></div><div class="adv-chips" id="advStatus"></div></div>
+    <div class="adv-sec"><div class="adv-l">ผลประเมินจากลูกค้า <a onclick="advChipsClear('advRating')">ล้าง</a></div><div class="adv-chips" id="advRating"></div></div>
+    <div class="adv-sec"><div class="adv-l">ยอดเงิน (฿)</div>
+      <div class="adv-grid2"><input type="number" inputmode="decimal" class="adv-in" id="advMin" placeholder="ตั้งแต่" oninput="advUpdate()"><input type="number" inputmode="decimal" class="adv-in" id="advMax" placeholder="ถึง" oninput="advUpdate()"></div>
+    </div>
+    <div class="adv-sec"><div class="adv-l">เลขใบงาน</div><input type="text" class="adv-in" id="advJobNo" placeholder="พิมพ์บางส่วนของเลขใบงาน เช่น 2026-0093" oninput="advUpdate()"></div>
+    <div class="adv-sec" id="advColsWrap"><div class="adv-l">หัวข้อที่ต้องการในไฟล์ <span><a onclick="advColsAll(true)">เลือกทั้งหมด</a> · <a onclick="advColsAll(false)">ล้าง</a></span></div><div class="adv-chips" id="advCols"></div></div>
+    <div class="adv-count" id="advCount">-</div>
+    <div class="adv-acts">
+      <button type="button" class="adv-act v" onclick="advPreview()">👁 ดูรายงาน</button>
+      <button type="button" class="adv-act x" onclick="advExportXLSX()">📊 Excel</button>
+      <button type="button" class="adv-act p" onclick="advExportPDF()">🧾 PDF</button>
+    </div>
+    <div id="advStatusTxt"></div>
+    <div id="advPreview"></div>
   </div>
 </div>
 <div class="mo" id="editProfMo">
@@ -1816,6 +1908,7 @@ function renderTeam(){
       <div style="flex:1">
         <div class="tn">${nm} ${isMe?'<span style="font-size:10px;background:#f0fdf4;color:#16a34a;padding:1px 6px;border-radius:10px">คุณ</span>':''}</div>
         <div class="tp">${pos}</div>
+        ${typeof advRateLine==='function'?advRateLine(p.id):''}
         <span class="rb ${badgeCls}">${badgeTxt}</span>
       </div>
       <div class="ts" onclick="event.stopPropagation()">
@@ -4128,6 +4221,406 @@ async function doLogout(){
   location.href='login.html';
 }
 
+</script>
+<script>
+// ===== Export แบบเลือกละเอียด + รายงานคะแนนประเมิน (เพิ่มใหม่ ไม่เกี่ยวกับ Export เดิม) =====
+var ADV_SC={excellent:4,good:3,fair:2,improve:1};
+var ADV_RL={excellent:'ดีมาก',good:'ดี',fair:'พอใช้',improve:'ปรับปรุง'};
+var ADV_RS={excellent:'★★★★',good:'★★★',fair:'★★',improve:'★'};
+var ADV_RC={excellent:'#16a34a',good:'#84cc16',fair:'#f59e0b',improve:'#dc2626'};
+var ADV_RKEYS=['excellent','good','fair','improve'];
+var ADV_ST={draft:'กำลังดำเนินการ',completed:'เสร็จสิ้น',approved:'อนุมัติแล้ว'};
+var ADV_SVC={install:'ติดตั้งเครื่องจักร',repair:'ซ่อมบำรุง',other:'อื่นๆ'};
+var ADV_FEE={free:'ฟรี',bkk:'กรุงเทพฯ/ปริมณฑล',province:'ต่างจังหวัด'};
+var ADV_MN=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+var ADV={sel:{},comp:new Set()};
+
+function advDate(j){return (j.service_date||(j.created_at||'').slice(0,10)||'');}
+function advFmtDate(iso){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');return m?((+m[3])+'/'+(+m[2])+'/'+((+m[1])+543)):(iso||'');}
+function advMoney(n){return Number(n||0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function advStarHtml(key){return ADV_RS[key]?'<span style="color:'+ADV_RC[key]+';letter-spacing:-1px">'+ADV_RS[key]+'</span>':'';}
+function advStarsAvg(avg){
+  var n=Math.max(1,Math.min(4,Math.round(avg)));
+  var c=ADV_RC[['','improve','fair','good','excellent'][n]];
+  return '<span style="color:'+c+'">'+'★'.repeat(n)+'</span><span style="color:#cbd5e1">'+'★'.repeat(4-n)+'</span>';
+}
+
+// ---------- หน้าทีมงาน: แสดงคะแนนที่ได้รับ ----------
+function advRateLine(techId){
+  var src=(typeof jobs!=='undefined'&&jobs)?jobs:[];
+  var r=src.filter(function(j){return j.technician_id===techId&&ADV_SC[j.cust_rating];});
+  if(!r.length) return '<div style="font-size:11px;color:#94a3b8;margin-top:3px">ยังไม่มีคะแนนประเมิน</div>';
+  var avg=r.reduce(function(s,j){return s+ADV_SC[j.cust_rating];},0)/r.length;
+  return '<div style="font-size:13px;margin-top:3px;letter-spacing:-1px">'+advStarsAvg(avg)
+    +' <span style="font-size:11px;letter-spacing:0;font-weight:700;color:#64748b">'+avg.toFixed(2)+'/4 · '+r.length+' ประเมิน</span></div>';
+}
+
+// ---------- คอลัมน์ที่เลือกได้ ----------
+var ADV_COLS=[
+  {k:'no',label:'เลขใบงาน',w:16,on:1,get:function(j){return j.job_no||'';}},
+  {k:'date',label:'วันที่',w:12,on:1,center:1,get:function(j){return advDate(j);},pdf:function(j){return advFmtDate(advDate(j));}},
+  {k:'time',label:'เวลา',w:12,center:1,get:function(j){return [j.time_start,j.time_end].filter(Boolean).join(' - ');}},
+  {k:'company',label:'บริษัท / ลูกค้า',w:30,on:1,get:function(j){return j.company||'';}},
+  {k:'contact',label:'ผู้ติดต่อ',w:16,get:function(j){return j.contact_name||'';}},
+  {k:'phone',label:'เบอร์โทร',w:14,get:function(j){return j.contact_phone||'';}},
+  {k:'address',label:'ที่อยู่',w:32,get:function(j){return j.address||'';}},
+  {k:'location',label:'สถานที่บริการ',w:16,get:function(j){return j.service_location||'';}},
+  {k:'svc',label:'ประเภทงาน',w:16,get:function(j){return ADV_SVC[j.service_type]||j.service_type||'';}},
+  {k:'machine',label:'เครื่อง',w:20,on:1,get:function(j){return j.machine_name||'';}},
+  {k:'model',label:'รุ่น',w:14,get:function(j){return j.machine_model||'';}},
+  {k:'sn',label:'S/N',w:14,get:function(j){return j.machine_sn||'';}},
+  {k:'warranty',label:'การรับประกัน',w:14,center:1,get:function(j){return j.warranty_status==='in'?'ในรับประกัน':j.warranty_status==='out'?'นอกรับประกัน':'';}},
+  {k:'fee',label:'ประเภทค่าบริการ',w:16,get:function(j){return (ADV_FEE[j.fee_type]||'')+(j.fee_type==='province'&&j.province?' ('+j.province+')':'');}},
+  {k:'total',label:'ยอดรวม (฿)',w:14,on:1,num:1,get:function(j){return parseFloat(j.total)||0;}},
+  {k:'status',label:'สถานะ',w:14,on:1,center:1,get:function(j){return ADV_ST[j.status]||ADV_ST.draft;}},
+  {k:'tech',label:'ช่าง',w:18,on:1,get:function(j){return j.technician_name||'';}},
+  {k:'rating',label:'ผลประเมิน',w:14,on:1,center:1,get:function(j){return ADV_RL[j.cust_rating]?(ADV_RS[j.cust_rating]+' '+ADV_RL[j.cust_rating]):'ยังไม่ประเมิน';}},
+  {k:'comment',label:'ข้อเสนอแนะ',w:28,get:function(j){return j.cust_comment||'';}},
+  {k:'signer',label:'ผู้เซ็นรับงาน',w:16,get:function(j){return j.cust_name_sign||'';}}
+];
+
+// ---------- chips ----------
+function advChips(id,opts,defaults){
+  var box=document.getElementById(id); if(!box) return;
+  var set=new Set(defaults||[]); ADV.sel[id]=set;
+  box.innerHTML=opts.map(function(o){
+    return '<button type="button" class="adv-chip'+(set.has(o.v)?' on':'')+'" data-v="'+escH(o.v)+'">'+o.label+'</button>';
+  }).join('')||'<span class="adv-none">ไม่มีข้อมูล</span>';
+  box.onclick=function(e){
+    var b=e.target.closest('.adv-chip'); if(!b) return;
+    var v=b.getAttribute('data-v');
+    if(set.has(v)){set.delete(v);b.classList.remove('on');}else{set.add(v);b.classList.add('on');}
+    advUpdate();
+  };
+}
+function advSel(id){return ADV.sel[id]||new Set();}
+function advChipsClear(id){
+  var s=advSel(id); s.clear();
+  var box=document.getElementById(id); if(box) box.querySelectorAll('.adv-chip').forEach(function(b){b.classList.remove('on');});
+  advUpdate();
+}
+function advColsAll(on){
+  var s=advSel('advCols'); s.clear();
+  var box=document.getElementById('advCols');
+  box.querySelectorAll('.adv-chip').forEach(function(b){ if(on){s.add(b.getAttribute('data-v'));b.classList.add('on');}else b.classList.remove('on'); });
+}
+
+// ---------- รายชื่อลูกค้า ----------
+function advRenderComp(){
+  var box=document.getElementById('advCompBox'); if(!box) return;
+  var q=((document.getElementById('advCompQ')||{}).value||'').trim().toLowerCase();
+  var names=[...new Set(jobs.map(function(j){return j.company;}).filter(Boolean))].sort(function(a,b){return a.localeCompare(b,'th');});
+  names=names.filter(function(n){return !q||n.toLowerCase().indexOf(q)>=0;});
+  box.innerHTML=names.map(function(n){
+    return '<label class="adv-crow"><input type="checkbox" data-c="'+escH(n)+'"'+(ADV.comp.has(n)?' checked':'')+'><span>'+escH(n)+'</span></label>';
+  }).join('')||'<span class="adv-none">ไม่พบลูกค้า</span>';
+  var cnt=document.getElementById('advCompCnt'); if(cnt) cnt.textContent=ADV.comp.size?('เลือก '+ADV.comp.size+' ราย'):'ทั้งหมด';
+}
+function advCompClear(){ADV.comp.clear();advRenderComp();advUpdate();}
+
+// ---------- เปิด/ปิด ----------
+function openAdvExport(){
+  closeExportModal();
+  var monthSet=new Set();
+  jobs.forEach(function(j){var d=advDate(j);if(/^\d{4}-\d{2}/.test(d))monthSet.add(d.slice(0,7));});
+  var months=[...monthSet].sort().reverse().map(function(ym){var p=ym.split('-');return {v:ym,label:ADV_MN[+p[1]-1]+' '+(+p[0]+543)};});
+  advChips('advMonths',months,[]);
+  var techs=[...new Set(jobs.map(function(j){return j.technician_name;}).filter(Boolean))].sort(function(a,b){return a.localeCompare(b,'th');});
+  advChips('advTechs',techs.map(function(t){return {v:t,label:escH(t)};}),[]);
+  advChips('advStatus',[{v:'draft',label:'กำลังดำเนินการ'},{v:'completed',label:'เสร็จสิ้น'},{v:'approved',label:'อนุมัติแล้ว'}],[]);
+  advChips('advRating',ADV_RKEYS.map(function(k){return {v:k,label:advStarHtml(k)+' '+ADV_RL[k]};}).concat([{v:'none',label:'ยังไม่ประเมิน'}]),[]);
+  advChips('advCols',ADV_COLS.map(function(c){return {v:c.k,label:c.label};}),ADV_COLS.filter(function(c){return c.on;}).map(function(c){return c.k;}));
+  ADV.comp.clear();
+  ['advFrom','advTo','advMin','advMax','advJobNo','advCompQ'].forEach(function(i){var e=document.getElementById(i);if(e)e.value='';});
+  var pv=document.getElementById('advPreview'); if(pv){pv.style.display='none';pv.innerHTML='';}
+  var st=document.getElementById('advStatusTxt'); if(st) st.textContent='';
+  advRenderComp(); advMode('list'); advUpdate();
+  document.getElementById('exportAdvMo').classList.add('open');
+}
+function closeAdvExport(){document.getElementById('exportAdvMo').classList.remove('open');}
+function advMode(set){
+  if(set){var r=document.querySelector('input[name="advMode"][value="'+set+'"]');if(r)r.checked=true;}
+  var r2=document.querySelector('input[name="advMode"]:checked');
+  var m=r2?r2.value:'list';
+  var cw=document.getElementById('advColsWrap'); if(cw) cw.style.display=(m==='list')?'':'none';
+  return m;
+}
+
+// ---------- กรองข้อมูล ----------
+function advFilter(){
+  var months=advSel('advMonths'),techs=advSel('advTechs'),sts=advSel('advStatus'),rts=advSel('advRating');
+  var gv=function(i){var e=document.getElementById(i);return e?e.value:'';};
+  var from=gv('advFrom'),to=gv('advTo'),mn=gv('advMin'),mx=gv('advMax'),no=gv('advJobNo').trim().toLowerCase();
+  var minV=mn!==''?parseFloat(mn):null,maxV=mx!==''?parseFloat(mx):null;
+  var out=jobs.filter(function(j){
+    var d=advDate(j);
+    if(months.size&&!months.has(d.slice(0,7))) return false;
+    if(from&&d<from) return false;
+    if(to&&d>to) return false;
+    if(techs.size&&!techs.has(j.technician_name||'')) return false;
+    if(ADV.comp.size&&!ADV.comp.has(j.company||'')) return false;
+    if(sts.size&&!sts.has(j.status||'draft')) return false;
+    if(rts.size){var rk=ADV_SC[j.cust_rating]?j.cust_rating:'none';if(!rts.has(rk)) return false;}
+    var t=parseFloat(j.total)||0;
+    if(minV!==null&&t<minV) return false;
+    if(maxV!==null&&t>maxV) return false;
+    if(no&&String(j.job_no||'').toLowerCase().indexOf(no)<0) return false;
+    return true;
+  });
+  out.sort(function(a,b){var da=advDate(a),db=advDate(b);if(da!==db)return da<db?-1:1;return String(a.job_no||'')<String(b.job_no||'')?-1:1;});
+  return out;
+}
+function advUpdate(){
+  var el=document.getElementById('advCount'); if(!el) return;
+  var l=advFilter();
+  var sum=l.reduce(function(s,j){return s+(parseFloat(j.total)||0);},0);
+  el.innerHTML='พบ <b>'+l.length+'</b> ใบงาน · ยอดรวม <b>฿'+advMoney(sum)+'</b>';
+}
+function advFilterDesc(){
+  var seg=[];
+  var m=[...advSel('advMonths')].sort().map(function(ym){var p=ym.split('-');return ADV_MN[+p[1]-1]+' '+(+p[0]+543);});
+  if(m.length) seg.push('เดือน: '+m.join(', '));
+  var f=(document.getElementById('advFrom')||{}).value,t=(document.getElementById('advTo')||{}).value;
+  if(f||t) seg.push('วันที่: '+(f?advFmtDate(f):'…')+' – '+(t?advFmtDate(t):'…'));
+  if(advSel('advTechs').size) seg.push('ช่าง: '+[...advSel('advTechs')].join(', '));
+  if(ADV.comp.size) seg.push('ลูกค้า: '+[...ADV.comp].join(', '));
+  if(advSel('advStatus').size) seg.push('สถานะ: '+[...advSel('advStatus')].map(function(s){return ADV_ST[s];}).join(', '));
+  if(advSel('advRating').size) seg.push('ผลประเมิน: '+[...advSel('advRating')].map(function(s){return ADV_RL[s]||'ยังไม่ประเมิน';}).join(', '));
+  var mn=(document.getElementById('advMin')||{}).value,mx=(document.getElementById('advMax')||{}).value;
+  if(mn||mx) seg.push('ยอดเงิน: '+(mn||'0')+' – '+(mx||'ไม่จำกัด'));
+  var no=((document.getElementById('advJobNo')||{}).value||'').trim();
+  if(no) seg.push('เลขใบงานมี "'+no+'"');
+  var s=seg.length?seg.join(' · '):'ทุกใบงาน';
+  return s.length>170?s.slice(0,167)+'…':s;
+}
+
+// ---------- สถิติคะแนน ----------
+function advRateStats(list){
+  var by={};
+  list.forEach(function(j){
+    var n=j.technician_name||'ไม่ระบุช่าง';
+    var o=by[n]||(by[n]={name:n,all:0,rated:0,excellent:0,good:0,fair:0,improve:0,sum:0});
+    o.all++;
+    if(ADV_SC[j.cust_rating]){o.rated++;o[j.cust_rating]++;o.sum+=ADV_SC[j.cust_rating];}
+  });
+  var arr=Object.keys(by).map(function(k){return by[k];});
+  arr.forEach(function(o){o.avg=o.rated?o.sum/o.rated:0;});
+  arr.sort(function(a,b){return (b.avg-a.avg)||(b.rated-a.rated)||a.name.localeCompare(b.name,'th');});
+  var tot={all:0,rated:0,excellent:0,good:0,fair:0,improve:0,sum:0};
+  arr.forEach(function(o){Object.keys(tot).forEach(function(k){tot[k]+=o[k];});});
+  tot.avg=tot.rated?tot.sum/tot.rated:0;
+  return {rows:arr,tot:tot};
+}
+
+// ---------- ดูรายงานบนหน้าจอ ----------
+function advPreview(){
+  var list=advFilter(); var el=document.getElementById('advPreview');
+  el.style.display='block';
+  if(!list.length){el.innerHTML='<div class="adv-none">ไม่พบใบงานตามเงื่อนไขที่เลือก</div>';return;}
+  var st=advRateStats(list),t=st.tot;
+  var h='<div class="adv-pv-h">⭐ รายงานคะแนนประเมิน</div>';
+  if(!t.rated){
+    h+='<div class="adv-none">ใบงานที่เลือกยังไม่มีผลประเมินจากลูกค้า</div>';
+  }else{
+    h+='<div class="adv-pv-top"><div class="adv-pv-avg">'+t.avg.toFixed(2)+'<small>/4</small></div><div><div style="font-size:18px;letter-spacing:-1px">'+advStarsAvg(t.avg)+'</div>'
+      +'<div class="adv-pv-sub">ประเมินแล้ว '+t.rated+' จาก '+t.all+' ใบงาน</div></div></div>';
+    h+=ADV_RKEYS.map(function(k){
+      var pct=t.rated?Math.round(t[k]*100/t.rated):0;
+      return '<div class="adv-bar"><span class="adv-bar-l">'+advStarHtml(k)+' '+ADV_RL[k]+'</span><span class="adv-bar-t"><i style="width:'+pct+'%;background:'+ADV_RC[k]+'"></i></span><span class="adv-bar-n">'+t[k]+' ('+pct+'%)</span></div>';
+    }).join('');
+    h+='<div class="adv-pv-h" style="margin-top:12px">รายช่าง</div>';
+    h+=st.rows.map(function(o){
+      return '<div class="adv-trow"><div><b>'+escH(o.name)+'</b><div class="adv-pv-sub">ประเมินแล้ว '+o.rated+'/'+o.all+' ใบงาน</div></div>'
+        +'<div style="text-align:right">'+(o.rated?('<div style="letter-spacing:-1px">'+advStarsAvg(o.avg)+'</div><div class="adv-pv-sub">'+o.avg.toFixed(2)+'/4</div>'):'<div class="adv-pv-sub">ยังไม่มีคะแนน</div>')+'</div></div>';
+    }).join('');
+  }
+  el.innerHTML=h;
+  try{el.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}
+}
+
+// ---------- Excel ----------
+async function advExportXLSX(){
+  var list=advFilter();
+  if(!list.length){toast('ไม่มีข้อมูลตามตัวกรองที่เลือก','err');return;}
+  var mode=advMode();
+  var cols=ADV_COLS.filter(function(c){return advSel('advCols').has(c.k);});
+  if(mode==='list'&&!cols.length){toast('กรุณาเลือกหัวข้ออย่างน้อย 1 อย่าง','err');return;}
+  toast('⏳ กำลังสร้างไฟล์ Excel...','info');
+  try{
+    if(typeof ExcelJS==='undefined') await loadScript('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js');
+    var wb=new ExcelJS.Workbook(); wb.creator='KIMAC';
+    var thin={style:'thin',color:{argb:'FFD0D7E6'}};
+    var border={top:thin,left:thin,bottom:thin,right:thin};
+    function styleSheet(ws,centerCols,moneyCols,wrapCols){
+      var hdr=ws.getRow(1);hdr.height=24;
+      hdr.eachCell(function(c){c.font={bold:true,color:{argb:'FFFFFFFF'},size:12};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1A3A6E'}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border=border;});
+      for(var r=2;r<=ws.rowCount;r++){
+        var row=ws.getRow(r);
+        row.eachCell({includeEmpty:true},function(c,ci){
+          c.border=border;
+          c.alignment={vertical:'middle',horizontal:centerCols.indexOf(ci)>=0?'center':(moneyCols.indexOf(ci)>=0?'right':'left'),wrapText:wrapCols.indexOf(ci)>=0};
+          if(moneyCols.indexOf(ci)>=0) c.numFmt='#,##0.00';
+          if(r%2===0) c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF1F5FF'}};
+        });
+      }
+      ws.autoFilter={from:{row:1,column:1},to:{row:1,column:ws.columnCount}};
+    }
+    var argb=function(hex){return 'FF'+hex.replace('#','').toUpperCase();};
+    if(mode==='rating'){
+      var st=advRateStats(list);
+      var ws1=wb.addWorksheet('สรุปคะแนนรายช่าง',{views:[{state:'frozen',ySplit:1}]});
+      ws1.columns=[{header:'ช่าง',key:'n',width:26},{header:'ใบงานทั้งหมด',key:'a',width:14},{header:'ประเมินแล้ว',key:'r',width:13},{header:'ยังไม่ประเมิน',key:'u',width:14},
+        {header:'ดีมาก (★4)',key:'e',width:12},{header:'ดี (★3)',key:'g',width:10},{header:'พอใช้ (★2)',key:'f',width:11},{header:'ปรับปรุง (★1)',key:'i',width:13},
+        {header:'คะแนนเฉลี่ย (เต็ม 4)',key:'v',width:20},{header:'ระดับ',key:'s',width:12}];
+      st.rows.forEach(function(o){ws1.addRow({n:o.name,a:o.all,r:o.rated,u:o.all-o.rated,e:o.excellent,g:o.good,f:o.fair,i:o.improve,v:o.rated?Math.round(o.avg*100)/100:'',s:o.rated?'★'.repeat(Math.max(1,Math.round(o.avg))):''});});
+      var T=st.tot; ws1.addRow({n:'รวมทั้งหมด',a:T.all,r:T.rated,u:T.all-T.rated,e:T.excellent,g:T.good,f:T.fair,i:T.improve,v:T.rated?Math.round(T.avg*100)/100:'',s:T.rated?'★'.repeat(Math.max(1,Math.round(T.avg))):''});
+      styleSheet(ws1,[2,3,4,5,6,7,8,9,10],[],[]);
+      ws1.getColumn(9).numFmt='0.00';
+      var last=ws1.getRow(ws1.rowCount); last.eachCell(function(c){c.font={bold:true};});
+      for(var r1=2;r1<=ws1.rowCount;r1++){var sc=ws1.getRow(r1).getCell(9).value; if(sc!==''&&sc!=null){var rk=['','improve','fair','good','excellent'][Math.max(1,Math.min(4,Math.round(sc)))];ws1.getRow(r1).getCell(10).font={bold:true,color:{argb:argb(ADV_RC[rk])}};}}
+      var ws2=wb.addWorksheet('รายละเอียดคะแนน',{views:[{state:'frozen',ySplit:1}]});
+      ws2.columns=[{header:'เลขใบงาน',key:'no',width:20},{header:'วันที่',key:'d',width:13},{header:'ลูกค้า',key:'c',width:36},{header:'ช่าง',key:'t',width:20},{header:'ผลประเมิน',key:'p',width:16},{header:'คะแนน (เต็ม 4)',key:'s',width:15},{header:'ข้อเสนอแนะ / ติชม',key:'m',width:46},{header:'ผู้เซ็นรับงาน',key:'g',width:20}];
+      var rated=list.filter(function(j){return ADV_SC[j.cust_rating];});
+      rated.forEach(function(j){ws2.addRow({no:j.job_no||'',d:advDate(j),c:j.company||'',t:j.technician_name||'',p:ADV_RS[j.cust_rating]+' '+ADV_RL[j.cust_rating],s:ADV_SC[j.cust_rating],m:j.cust_comment||'',g:j.cust_name_sign||''});});
+      styleSheet(ws2,[2,5,6],[],[3,7]);
+      rated.forEach(function(j,i){ws2.getRow(i+2).getCell(5).font={bold:true,color:{argb:argb(ADV_RC[j.cust_rating])}};});
+    }else{
+      var ws=wb.addWorksheet('ใบงาน',{views:[{state:'frozen',ySplit:1}]});
+      ws.columns=cols.map(function(c){return {header:c.label,key:c.k,width:c.w};});
+      list.forEach(function(j){var o={};cols.forEach(function(c){o[c.k]=c.get(j);});ws.addRow(o);});
+      var center=[],money=[],wrap=[];
+      cols.forEach(function(c,i){if(c.center)center.push(i+1);if(c.num)money.push(i+1);if(['company','address','comment','fee'].indexOf(c.k)>=0)wrap.push(i+1);});
+      var ti=cols.findIndex(function(c){return c.k==='total';});
+      if(ti>=0){var sumRow={};sumRow[cols[0].k]='รวม '+list.length+' ใบงาน';sumRow.total=list.reduce(function(s,j){return s+(parseFloat(j.total)||0);},0);if(ti===0)sumRow.total=sumRow.total;ws.addRow(sumRow);}
+      styleSheet(ws,center,money,wrap);
+      if(ti>=0){var lr=ws.getRow(ws.rowCount);lr.eachCell({includeEmpty:true},function(c){c.font={bold:true};});}
+      var ri=cols.findIndex(function(c){return c.k==='rating';});
+      if(ri>=0) list.forEach(function(j,i){if(ADV_RC[j.cust_rating])ws.getRow(i+2).getCell(ri+1).font={bold:true,color:{argb:argb(ADV_RC[j.cust_rating])}};});
+    }
+    var buf=await wb.xlsx.writeBuffer();
+    var blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');a.href=url;a.download=(mode==='rating'?'KIMAC_คะแนนประเมิน_':'KIMAC_รายงาน_')+new Date().toISOString().slice(0,10)+'.xlsx';a.click();
+    URL.revokeObjectURL(url);
+    toast('✅ Export Excel สำเร็จ ('+list.length+' ใบงาน)','ok');
+  }catch(e){toast('❌ '+e.message,'err');}
+}
+
+// ---------- PDF (สร้างเป็นตารางรายงาน แยกจาก PDF ใบงานรายใบ) ----------
+function advCellHtml(c,j){
+  if(c.k==='rating'){return ADV_SC[j.cust_rating]?(advStarHtml(j.cust_rating)+' '+ADV_RL[j.cust_rating]):'<span style="color:#94a3b8">ยังไม่ประเมิน</span>';}
+  if(c.num) return advMoney(c.get(j));
+  return escH(c.pdf?c.pdf(j):c.get(j));
+}
+function advPdfPages(spec){
+  var per=spec.landscape?17:26, pages=[];
+  spec.sections.forEach(function(sec){
+    var n=Math.max(1,Math.ceil(sec.rows.length/per));
+    for(var p=0;p<n;p++) pages.push({sec:sec,rows:sec.rows.slice(p*per,(p+1)*per),cont:p>0});
+  });
+  return pages;
+}
+function advPageHtml(spec,pg,idx,total){
+  var W=spec.landscape?1123:794,H=spec.landscape?794:1123,sec=pg.sec;
+  var sw=sec.cols.reduce(function(s,c){return s+c.w;},0);
+  var th=sec.cols.map(function(c){return '<td style="width:'+(c.w*100/sw).toFixed(2)+'%;background:#1b3b6f;color:#fff;font-weight:700;font-size:11px;text-align:center;padding:5px 4px;border:1px solid #d0d7e6;height:28px;box-sizing:border-box">'+escH(c.label)+'</td>';}).join('');
+  var lastIdx=sec.rows.length-1, base=idx>=0?0:0;
+  var body=pg.rows.map(function(r,ri){
+    var gi=(pg.cont?0:0)+ri; var isTot=sec.totalLast&&(sec.rows.indexOf(r)===lastIdx);
+    var bg=isTot?'#e6ecfa':(sec.rows.indexOf(r)%2===1?'#f1f5ff':'#fff');
+    return '<tr style="height:34px;background:'+bg+'">'+r.map(function(cell,ci){
+      var c=sec.cols[ci];
+      return '<td style="padding:3px 6px;border:1px solid #d0d7e6;vertical-align:middle;font-size:11px;text-align:'+(c.num?'right':c.center?'center':'left')+';'+(isTot?'font-weight:700;':'')+'"><div style="max-height:32px;overflow:hidden;line-height:16px;word-break:break-word">'+cell+'</div></td>';
+    }).join('')+'</tr>';
+  }).join('');
+  return '<div style="position:relative;width:'+W+'px;height:'+H+'px;padding:28px;box-sizing:border-box;background:#fff;font-family:\'Sarabun\',sans-serif;color:#222">'
+    +'<div style="display:flex;justify-content:space-between;align-items:flex-end"><div style="font-size:19px;font-weight:800;color:#1b3b6f">KIMAC — '+escH(spec.title)+'</div><div style="font-size:11px;color:#666">พิมพ์เมื่อ '+advFmtDate(new Date().toISOString().slice(0,10))+'</div></div>'
+    +'<div style="font-size:11px;color:#555;margin-top:2px;line-height:15px;max-height:32px;overflow:hidden">เงื่อนไข: '+escH(spec.subtitle)+'</div>'
+    +'<div style="border-bottom:3px solid #427aa1;margin:6px 0 8px"></div>'
+    +(sec.title?'<div style="font-size:13px;font-weight:700;color:#1b3b6f;margin-bottom:5px">'+escH(sec.title)+(pg.cont?' (ต่อ)':'')+'</div>':'')
+    +(sec.note&&!pg.cont?'<div style="font-size:11px;color:#444;margin-bottom:5px">'+sec.note+'</div>':'')
+    +'<table style="width:100%;border-collapse:collapse;table-layout:fixed"><tr>'+th+'</tr>'+body+'</table>'
+    +'<div style="position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:10px;color:#888">หน้า '+(idx+1)+' / '+total+'</div></div>';
+}
+async function advRenderPdf(spec,fname){
+  var st=document.getElementById('advStatusTxt');
+  if(!window.html2canvas) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+  if(!(window.jspdf&&window.jspdf.jsPDF)&&typeof jsPDF==='undefined') await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  var J=(window.jspdf&&window.jspdf.jsPDF)||window.jsPDF; if(!J) throw new Error('jsPDF โหลดไม่สำเร็จ');
+  var pages=advPdfPages(spec), W=spec.landscape?1123:794, H=spec.landscape?794:1123;
+  var fr=document.createElement('iframe');
+  fr.style.cssText='position:fixed;left:-20000px;top:0;width:'+W+'px;height:'+H+'px;border:0;visibility:hidden';
+  document.body.appendChild(fr);
+  var d=fr.contentDocument; d.open();
+  d.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{background:#fff;font-family:\'Sarabun\',sans-serif}</style></head><body></body></html>');
+  d.close();
+  try{
+    await Promise.race([d.fonts.load('700 12px Sarabun'),new Promise(function(r){setTimeout(r,4000);})]);
+    await new Promise(function(r){setTimeout(r,250);});
+  }catch(e){}
+  var pdf=new J({orientation:spec.landscape?'l':'p',unit:'mm',format:'a4'});
+  var pw=pdf.internal.pageSize.getWidth(), ph=pdf.internal.pageSize.getHeight();
+  try{
+    for(var i=0;i<pages.length;i++){
+      d.body.innerHTML=advPageHtml(spec,pages[i],i,pages.length);
+      var cv=await html2canvas(d.body.firstElementChild,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,width:W,height:H,windowWidth:W,windowHeight:H});
+      if(i>0) pdf.addPage();
+      pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,pw,ph);
+      if(st) st.textContent='⏳ สร้าง PDF หน้า '+(i+1)+'/'+pages.length+'...';
+      await new Promise(function(r){setTimeout(r,0);});
+    }
+  } finally { fr.remove(); }
+  pdf.save(fname);
+  if(st) st.textContent='';
+}
+async function advExportPDF(){
+  var list=advFilter();
+  if(!list.length){toast('ไม่มีข้อมูลตามตัวกรองที่เลือก','err');return;}
+  var mode=advMode();
+  var cols=ADV_COLS.filter(function(c){return advSel('advCols').has(c.k);});
+  if(mode==='list'&&!cols.length){toast('กรุณาเลือกหัวข้ออย่างน้อย 1 อย่าง','err');return;}
+  toast('⏳ กำลังสร้าง PDF...','info');
+  try{
+    var spec,fname,tag=new Date().toISOString().slice(0,10);
+    if(mode==='rating'){
+      var st=advRateStats(list),T=st.tot;
+      var scols=[{label:'ช่าง',w:22},{label:'ทั้งหมด',w:9,center:1},{label:'ประเมินแล้ว',w:10,center:1},{label:'ดีมาก',w:8,center:1},{label:'ดี',w:7,center:1},{label:'พอใช้',w:8,center:1},{label:'ปรับปรุง',w:9,center:1},{label:'เฉลี่ย (/4)',w:10,center:1},{label:'ระดับ',w:12,center:1}];
+      var mk=function(o,name){return [escH(name),String(o.all),String(o.rated),String(o.excellent),String(o.good),String(o.fair),String(o.improve),o.rated?o.avg.toFixed(2):'-',o.rated?advStarsAvg(o.avg):'-'];};
+      var srows=st.rows.map(function(o){return mk(o,o.name);}); srows.push(mk(T,'รวมทั้งหมด'));
+      var rated=list.filter(function(j){return ADV_SC[j.cust_rating];});
+      var dcols=[{label:'เลขใบงาน',w:15},{label:'วันที่',w:10,center:1},{label:'ลูกค้า',w:26},{label:'ช่าง',w:15},{label:'ผลประเมิน',w:14,center:1},{label:'ข้อเสนอแนะ / ติชม',w:30}];
+      var drows=rated.map(function(j){return [escH(j.job_no||''),escH(advFmtDate(advDate(j))),escH(j.company||''),escH(j.technician_name||''),advStarHtml(j.cust_rating)+' '+ADV_RL[j.cust_rating],escH(j.cust_comment||'')];});
+      var secs=[{title:'สรุปคะแนนรายช่าง',cols:scols,rows:srows,totalLast:true,note:'คะแนนเฉลี่ยรวม <b>'+(T.rated?T.avg.toFixed(2):'-')+'/4</b> · ประเมินแล้ว '+T.rated+' จาก '+T.all+' ใบงาน (ดีมาก=4, ดี=3, พอใช้=2, ปรับปรุง=1)'}];
+      if(drows.length) secs.push({title:'รายละเอียดผลประเมินและข้อเสนอแนะ',cols:dcols,rows:drows});
+      spec={title:'รายงานคะแนนประเมินการทำงานของช่าง',subtitle:advFilterDesc(),landscape:false,sections:secs};
+      fname='KIMAC_คะแนนประเมิน_'+tag+'.pdf';
+    }else{
+      var landscape=cols.length>6;
+      var pcols=cols.map(function(c){return {label:c.label,w:c.w,center:c.center,num:c.num};});
+      var rows=list.map(function(j){return cols.map(function(c){return advCellHtml(c,j);});});
+      var hasTotal=cols.some(function(c){return c.k==='total';});
+      var totalLast=false;
+      if(hasTotal){
+        var sum=list.reduce(function(s,j){return s+(parseFloat(j.total)||0);},0);
+        rows.push(cols.map(function(c,i){return c.k==='total'?advMoney(sum):(i===0?'รวม '+list.length+' ใบงาน':'');}));
+        totalLast=true;
+      }
+      spec={title:'รายงานใบงานบริการ',subtitle:advFilterDesc()+' · '+list.length+' ใบงาน',landscape:landscape,sections:[{title:'',cols:pcols,rows:rows,totalLast:totalLast}]};
+      fname='KIMAC_รายงาน_'+tag+'.pdf';
+    }
+    await advRenderPdf(spec,fname);
+    toast('✅ Export PDF สำเร็จ','ok');
+  }catch(e){
+    console.error(e); toast('❌ '+e.message,'err');
+    var s=document.getElementById('advStatusTxt'); if(s) s.textContent='';
+  }
+}
+function advCompToggle(e){
+  var c=e.target; if(!c||c.dataset.c===undefined) return;
+  if(c.checked) ADV.comp.add(c.dataset.c); else ADV.comp.delete(c.dataset.c);
+  var n=document.getElementById('advCompCnt'); if(n) n.textContent=ADV.comp.size?('เลือก '+ADV.comp.size+' ราย'):'ทั้งหมด';
+  advUpdate();
+}
 </script>
 </body>
 </html>
