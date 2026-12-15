@@ -57,6 +57,8 @@ const SURL='https://vjblfdlzerpiazmqxuce.supabase.co';
 const SKEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZqYmxmZGx6ZXJwaWF6bXF4dWNlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk3NzU5NDcsImV4cCI6MjA5NTM1MTk0N30.Pzw41pZ0dpVXfG_iNvA833bVg2wDagKnK-8Y12Vcj1M';
 const sb=supabase.createClient(SURL,SKEY);
 const token=new URLSearchParams(location.search).get('t');
+const STAR_TXT={excellent:'★★★★',good:'★★★',fair:'★★',improve:'★'};
+const STAR_COL={excellent:'#16a34a',good:'#84cc16',fair:'#f59e0b',improve:'#dc2626'};
 const esc=s=>(s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function stateMsg(ic,msg){document.getElementById('wrap').innerHTML='<div class="state"><div class="ic">'+ic+'</div>'+msg+'</div>';}
@@ -100,7 +102,7 @@ function render(j){
       '<div style="font-size:13px;color:#374151">กรุณาเลือกผลการประเมินความพึงพอใจในงานบริการ <span style="color:#dc2626;font-weight:700">* จำเป็นต้องเลือก</span></div>'+
       '<div class="rate-grid">'+
         [['excellent','ดีมาก'],['good','ดี'],['fair','พอใช้'],['improve','ปรับปรุง']].map(o=>
-          '<label class="rate-opt"><input type="radio" name="cRating" value="'+o[0]+'" onchange="document.querySelectorAll(\'.rate-opt\').forEach(function(l){l.classList.toggle(\'on\',l.querySelector(\'input\').checked)})">'+o[1]+'</label>').join('')+
+          '<label class="rate-opt"><input type="radio" name="cRating" value="'+o[0]+'" onchange="document.querySelectorAll(\'.rate-opt\').forEach(function(l){l.classList.toggle(\'on\',l.querySelector(\'input\').checked)})">'+'<span style="color:'+STAR_COL[o[0]]+';letter-spacing:-1px;margin-right:6px;font-size:15px">'+STAR_TXT[o[0]]+'</span>'+o[1]+'</label>').join('')+
       '</div>'+
       '<div style="font-size:13px;color:#374151;margin-top:12px">ข้อเสนอแนะ / ติชม (ไม่บังคับ)</div>'+
       '<input type="text" id="cComment" maxlength="90" placeholder="พิมพ์ข้อเสนอแนะ (ถ้ามี)">'+

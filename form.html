@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, shrink-to-fit=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0e1c36">
+<meta name="theme-color" content="#032033">
 <meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -235,10 +236,13 @@
 }
 </style>
 <style>
+/* ── iPhone: ให้ส่วนหัวทึบเต็มขอบบน ไม่จาง ── */
+html { background: #032033; }
+body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: #032033; z-index: 301; pointer-events: none; }
 /* ── TOPBAR ── */
 .topbar-c {
   position: fixed; top: 0; left: 0; right: 0; z-index: 300;
-  background: linear-gradient(135deg,#032033 0%,#0b496f 100%);
+  background: #032033 linear-gradient(135deg,#032033 0%,#0b496f 100%);
   display: flex; align-items: center; justify-content: space-between;
   padding: 10px 14px;
   padding-top: calc(10px + env(safe-area-inset-top));
@@ -599,10 +603,10 @@ body {
   <div class="eval-box">
     <div class="eval-row">
       <span class="eval-title">ประเมินการทำงานของช่าง :</span>
-      <label><input type="radio" name="custRating" value="excellent"> ดีมาก</label>
-      <label><input type="radio" name="custRating" value="good"> ดี</label>
-      <label><input type="radio" name="custRating" value="fair"> พอใช้</label>
-      <label><input type="radio" name="custRating" value="improve"> ปรับปรุง</label>
+      <label><input type="radio" name="custRating" value="excellent"><span style="color:#16a34a;font-size:12px;letter-spacing:-1px;line-height:1;margin-left:1px;">★★★★</span> ดีมาก</label>
+      <label><input type="radio" name="custRating" value="good"><span style="color:#84cc16;font-size:12px;letter-spacing:-1px;line-height:1;margin-left:1px;">★★★</span> ดี</label>
+      <label><input type="radio" name="custRating" value="fair"><span style="color:#f59e0b;font-size:12px;letter-spacing:-1px;line-height:1;margin-left:1px;">★★</span> พอใช้</label>
+      <label><input type="radio" name="custRating" value="improve"><span style="color:#dc2626;font-size:12px;letter-spacing:-1px;line-height:1;margin-left:1px;">★</span> ปรับปรุง</label>
     </div>
     <div class="eval-row">
       <span class="eval-title">ข้อเสนอแนะ / ติชม :</span>
@@ -648,7 +652,7 @@ body {
 <!-- ZOOM CONTROLS -->
 <div class="zoom-ctl" id="zoomCtl">
   <button type="button" onclick="zoomStep(1)" aria-label="ซูมเข้า">+</button>
-  <button type="button" id="zoomLbl" onclick="zoomReset()" aria-label="ขนาดพอดีจอ">100%</button>
+  <button type="button" id="zoomLbl" onclick="zoomReset()" aria-label="ขนาดพอดีจอ">รีเซ็ต</button>
   <button type="button" onclick="zoomStep(-1)" aria-label="ซูมออก">&minus;</button>
 </div>
 
@@ -881,7 +885,7 @@ function _doScale() { scalePage(); }
 // --- Zoom (ซูมเข้า/ออกเพื่อดูตัวหนังสือ) : ขยายทั้งหน้า A4 โดยไม่เปลี่ยนโครงสร้างฟอร์ม ---
 var _ZSTEPS = [1, 1.25, 1.5, 2, 2.5, 3];
 window.__zoomF = 1;
-function _zoomLabel() { var l = document.getElementById('zoomLbl'); if (l) l.textContent = Math.round(window.__zoomF * 100) + '%'; }
+function _zoomLabel() { var l = document.getElementById('zoomLbl'); if (l) l.textContent = (window.__zoomF || 1) <= 1.001 ? 'รีเซ็ต' : Math.round(window.__zoomF * 100) + '%'; }
 function setZoom(z, cx, cy) {
   z = Math.max(1, Math.min(3, z));
   var old = window.__zoomF || 1;

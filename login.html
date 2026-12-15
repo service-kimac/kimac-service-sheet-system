@@ -44,6 +44,10 @@ input:focus{border-color:#1a3a6e;background:#fff}
   transition:opacity .15s;-webkit-appearance:none}
 .btn:active{opacity:.8}
 .btn:disabled{background:#94a3b8;box-shadow:none;cursor:not-allowed}
+.forgot{display:block;width:100%;margin-top:14px;padding:6px;background:none;border:none;
+  color:#1a3a6e;font-family:'Sarabun',sans-serif;font-size:13px;font-weight:600;
+  text-decoration:underline;cursor:pointer;-webkit-appearance:none}
+.forgot:disabled{color:#94a3b8;text-decoration:none;cursor:not-allowed}
 .alert{padding:10px 12px;border-radius:8px;font-size:13px;font-weight:600;margin-bottom:14px;display:none}
 .alert.show{display:block}
 .err{background:#fff0f0;color:#dc2626;border:1px solid #fecaca}
@@ -72,6 +76,7 @@ input:focus{border-color:#1a3a6e;background:#fff}
     <div class="fg"><label>อีเมล</label><input type="email" id="em" placeholder="email@example.com" autocomplete="email"></div>
     <div class="fg"><label>รหัสผ่าน</label><input type="password" id="pw" placeholder="กรอกรหัสผ่าน" autocomplete="current-password"></div>
     <button class="btn" id="btnL" onclick="doLogin()">เข้าสู่ระบบ</button>
+    <button type="button" class="forgot" id="btnF" onclick="doForgot()">ลืมรหัสผ่าน?</button>
   </div>
   <div id="fReg" style="display:none">
     <div class="fg"><label>ชื่อ-นามสกุล</label><input type="text" id="rn" placeholder="ชื่อช่างผู้ให้บริการ"></div>
@@ -149,6 +154,39 @@ async function doLogin() {
   }
   btn.innerHTML = 'เข้าสู่ระบบ';
   btn.disabled = false;
+}
+
+var _fgTimer = null;
+async function doForgot() {
+  const em = document.getElementById('em').value.trim();
+  if (!em) { showMsg('กรุณากรอกอีเมลในช่องด้านบนก่อน แล้วกด "ลืมรหัสผ่าน?" อีกครั้ง'); document.getElementById('em').focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { showMsg('รูปแบบอีเมลไม่ถูกต้อง'); return; }
+  const btn = document.getElementById('btnF');
+  btn.disabled = true;
+  btn.textContent = 'กำลังส่งลิงก์...';
+  let sent = false;
+  try {
+    const redirectTo = new URL('reset.html', location.href).href;
+    const {error} = await SB.auth.resetPasswordForEmail(em, {redirectTo: redirectTo});
+    if (error) {
+      showMsg(/rate limit|seconds/i.test(error.message) ? 'ขอลิงก์บ่อยเกินไป กรุณารอสักครู่แล้วลองใหม่' : error.message);
+    } else {
+      sent = true;
+      showMsg('✅ ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่ ' + em + ' แล้ว กรุณาตรวจสอบอีเมล (รวมถึงกล่องสแปม)', 'ok');
+    }
+  } catch(e) {
+    showMsg('เกิดข้อผิดพลาด: ' + e.message);
+  }
+  if (!sent) { btn.disabled = false; btn.textContent = 'ลืมรหัสผ่าน?'; return; }
+  // กันกดซ้ำรัว ๆ (Supabase จำกัดความถี่การส่งอีเมล)
+  let left = 60;
+  btn.textContent = 'ส่งอีกครั้งได้ใน ' + left + ' วินาที';
+  clearInterval(_fgTimer);
+  _fgTimer = setInterval(function() {
+    left--;
+    if (left <= 0) { clearInterval(_fgTimer); btn.disabled = false; btn.textContent = 'ลืมรหัสผ่าน?'; }
+    else btn.textContent = 'ส่งอีกครั้งได้ใน ' + left + ' วินาที';
+  }, 1000);
 }
 
 async function doReg() {
