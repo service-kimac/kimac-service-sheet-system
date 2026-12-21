@@ -1,4 +1,4 @@
-const VER = 'kimac-v53';
+const VER = 'kimac-v54';
 const BASE = '/kimac-service-sheet-system';
 const CORE = [
   BASE+'/',
@@ -6,7 +6,8 @@ const CORE = [
   BASE+'/login.html',
   BASE+'/history.html',
   BASE+'/form.html',
-  BASE+'/manifest.json'
+  BASE+'/manifest.json',
+  BASE+'/app-extras.js'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VER).then(c => c.addAll(CORE).catch(()=>{})));
