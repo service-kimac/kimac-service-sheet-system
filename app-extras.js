@@ -115,6 +115,7 @@ function exportUI(){
   $('advCompQ').placeholder='🔍 '+T('พิมพ์ชื่อลูกค้าเพื่อค้นหา','Type a customer name to search');
   if(!ADV.comp.size)$('advCompCnt').textContent='';
  };
+ $('exportAdvMo').addEventListener('click',function(e){if(e.target===this)closeAdvExport()});
  var open=window.openAdvExport;
  window.openAdvExport=function(){open();picking=false;cur=new Date();draw()};
  var win=document.createElement('div');win.className='kx-win';
@@ -129,7 +130,7 @@ function exportUI(){
 /* ---------- สไตล์ ---------- */
 function style(){
  var G='linear-gradient(90deg,#0e1c36 0%,#427aa1 60%,#427aa1 100%)';
- var c='.mo .mb{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}'
+ var c='.mo{padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px))!important}.mo .mt{position:sticky;top:-20px;z-index:5;margin:-20px -20px 12px;padding:16px 20px 10px;background:#fffaff;border-radius:20px 20px 0 0}.mo .mt .mclose{min-width:40px;min-height:40px}[data-theme="dark"] .mo .mt{background:inherit}.mo .mb{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}'
  +'#advTechs,#advCompBox,#advCols{max-height:130px;overflow-y:auto}'
  +'.kx-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}.kx-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}'
  +'.kx-nav button,.kx-grid button,.kx-bar button{border:0;border-radius:8px;padding:8px 4px;min-width:34px;background:#eef2ff;color:#1a3a6e;font-weight:700}'
