@@ -42,10 +42,19 @@ function langUI(){
 window.kxAvatar=function(){
  var av=$('profAv'),h=$('profHeader');if(!av||typeof CP==='undefined'||!CP)return;
  if(CP.avatar_url){av.textContent='';av.style.background='url('+CP.avatar_url+') center/cover'}
+ var del=$('kxAvDel');if(del)del.style.display=CP.avatar_url?'':'none';
  if($('kxAvBtn'))return;
  h.style.position='relative';
  var l=document.createElement('label');l.id='kxAvBtn';l.className='kx-cam';l.innerHTML='📷 '+T('เปลี่ยนรูป','Change photo')+'<input type="file" accept="image/*" hidden>';
  h.appendChild(l);
+ var d=document.createElement('button');d.id='kxAvDel';d.type='button';d.className='kx-cam';d.style.top='44px';d.style.border='0';d.style.display=CP.avatar_url?'':'none';d.textContent='🗑 '+T('ล้างรูป','Remove photo');
+ h.appendChild(d);
+ d.onclick=async function(){
+  if(!confirm(T('ล้างรูปโปรไฟล์และกลับไปใช้ตัวอักษรเดิม?','Remove your photo and go back to the initial?')))return;
+  try{var r=await sb.from('profiles').update({avatar_url:null}).eq('id',CU.id);if(r.error)throw r.error;
+   CP.avatar_url=null;av.style.background='';loadSettingsProf();d.style.display='none';toast(T('ล้างรูปโปรไฟล์แล้ว','Photo removed'),'ok')}
+  catch(e){toast(T('ล้างรูปไม่สำเร็จ','Could not remove photo'),'err')}
+ };
  l.querySelector('input').onchange=function(){
   var f=this.files[0];if(!f)return;var img=new Image();
   img.onload=async function(){
@@ -128,10 +137,11 @@ function style(){
  +'.kx-win{display:none;position:fixed;inset:0;z-index:1200;overflow-y:auto;background:#fff;color:#1a1a2e}.kx-win.open{display:block}[data-theme="dark"] .kx-win{background:#0f172a;color:#e2e8f0}'
  +'.kx-bar{position:sticky;top:0;z-index:1;background:'+G+';padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px))}.kx-body{padding:14px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}'
  +'.kx-cam{position:absolute;right:10px;top:10px;background:rgba(14,28,54,.75);color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}';
- if($('pg-jobs'))c+='html{background:#0e1c36}body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:'+G+';z-index:2000;pointer-events:none}.topbar{background:'+G+'!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}';
+ if($('pg-jobs'))c+='html{background-color:#2c5272}body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background-color:#2c5272;background-image:'+G+';z-index:2000;pointer-events:none}.topbar{background-color:#2c5272!important;background-image:'+G+'!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}';
  var s=document.createElement('style');s.textContent=c;document.head.appendChild(s);
 }
 
+document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content='#2c5272'});
 style();exportUI();langUI();
 if(lang==='en'){
  document.documentElement.lang='en';
