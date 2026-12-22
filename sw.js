@@ -1,4 +1,4 @@
-const VER = 'kimac-v54';
+const VER = 'kimac-v55';
 const BASE = '/kimac-service-sheet-system';
 const CORE = [
   BASE+'/',

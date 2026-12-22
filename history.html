@@ -997,6 +997,14 @@ button:active {
     <span class="sa">›</span>
   </div>
 </div>
+<div class="ss">
+<div class="sh">🌐 ภาษา / Language</div>
+<div class="theme-row">
+<button class="theme-btn" data-kl="th" onclick="kxSetLang('th')">ไทย</button>
+<button class="theme-btn" data-kl="en" onclick="kxSetLang('en')">English</button>
+<button class="theme-btn" data-kl="" onclick="kxSetLang('')">🔄 Auto</button>
+</div>
+</div>
 <script>
 // ===== เกี่ยวกับ: ติดต่อซัพพอร์ต + ติดตั้งแอป =====
 var SUPPORT_EMAIL = 'phanuphong.bsw@gmail.com'; // แก้อีเมลติดต่อได้ที่บรรทัดนี้
@@ -1662,6 +1670,7 @@ function renderJobs(){
       </div>
       <div class="cb">
         <div class="ci">🏢 <b>${j.company||'-'}</b></div>
+${window.kxRate?kxRate(j):''}
         <div class="ci">⚙️ <b>${j.machine_name||'-'}</b></div>
         <div class="ci">📍 <b>${j.service_location||'-'}</b></div>
         <div class="ci">🛠️ <b>${j.service_type==='install'?'ติดตั้ง':j.service_type==='repair'?'ซ่อมบำรุง':j.service_type||'-'}</b></div>
@@ -1852,6 +1861,7 @@ function renderMine(){
       </div>
       <div class="cb">
         <div class="ci">🏢 <b>${j.company||'-'}</b></div>
+${window.kxRate?kxRate(j):''}
         <div class="ci">📍 <b>${j.address||j.service_location||'-'}</b></div>
         <div class="ci">⚙️ <b>${j.machine_name||'-'}</b></div>
         <div class="ci">${isOwner?'👑 <b>เจ้าของงาน</b>':'🤝 <b>ได้รับสิทธิ์แก้ไข</b>'}</div>
@@ -1904,7 +1914,7 @@ function renderTeam(){
     const badgeCls=role==='admin'?'ra':leader?'rlead':'rt';
     const badgeTxt=role==='admin'?'👑 Admin':leader?'🏅 หัวหน้า':'🔧 ช่าง';
     return `<div class="tc" style="cursor:pointer" onclick="viewMemberJobs('${p.id}','${nm.replace(/'/g,"\\'")}')">
-      <div class="tav" style="${role==='admin'?'background:#0e1c36':leader?'background:#7c4a00':''}">${nm[0]?.toUpperCase()||'?'}</div>
+      <div class="tav" style="${p.avatar_url?'background:url('+p.avatar_url+') center/cover':role==='admin'?'background:#0e1c36':leader?'background:#7c4a00':''}">${p.avatar_url?'':(nm[0]?.toUpperCase()||'?')}</div>
       <div style="flex:1">
         <div class="tn">${nm} ${isMe?'<span style="font-size:10px;background:#f0fdf4;color:#16a34a;padding:1px 6px;border-radius:10px">คุณ</span>':''}</div>
         <div class="tp">${pos}</div>
@@ -1955,6 +1965,7 @@ function viewMemberJobs(memberId, memberName){
       </div>
       <div class="cb">
         <div class="ci">🏢 <b>${j.company||'-'}</b></div>
+${window.kxRate?kxRate(j):''}
         <div class="ci">⚙️ <b>${j.machine_name||'-'}</b></div>
         <div class="ci">📍 <b>${j.service_location||'-'}</b></div>
         <div class="ci">🛠️ <b>${j.service_type==='install'?'ติดตั้ง':j.service_type==='repair'?'ซ่อมบำรุง':j.service_type||'-'}</b></div>
@@ -1998,7 +2009,7 @@ function swPg(name){
 function loadSettingsProf(){
   if(!CP||!CU)return;
   const nm=CP.full_name||CU.email;
-  document.getElementById('profAv').textContent=nm[0].toUpperCase();
+  document.getElementById('profAv').textContent=nm[0].toUpperCase();if(window.kxAvatar)kxAvatar();
   document.getElementById('profName').textContent=nm;
   document.getElementById('profEmail').textContent=CU.email;
   document.getElementById('profRole').textContent=(CP.position||'พนักงาน')+(CP.role==='admin'?' · 👑 Admin':'');
@@ -4153,6 +4164,7 @@ function renderTrash(){
       </div>
       <div class="cb">
         <div class="ci">🏢 <b>${j.company||'-'}</b></div>
+${window.kxRate?kxRate(j):''}
         <div class="ci">⚙️ <b>${j.machine_name||'-'}</b></div>
       </div>
       <div class="cf">
